@@ -1,59 +1,232 @@
 # 🧬 Career Navigator Agent
 
-A privacy-first, multi-agent AI assistant designed for bioinformatics, genomics, and structural biology job seekers in India. Built with **Google ADK**, **Gemini 2.0 Flash**, **Model Context Protocol (MCP)**, and **Streamlit**.
+An AI-powered Placement Assistant designed to help students and early-career professionals discover relevant job opportunities, analyze resumes, improve ATS compatibility, and prepare for interviews from a single application.
+
+Career Navigator combines intelligent job discovery with AI-assisted career guidance to simplify the placement process while keeping user data local and secure.
 
 ---
 
-## 🚀 Getting Started
+## Features
 
-### 1. Prerequisites
-Make sure you have **Python 3.11+** installed.
+- 🔍 Search jobs using multiple job providers
+- 📂 Store discovered jobs in a local SQLite database
+- 📄 Resume parsing and ATS score analysis
+- 📝 AI-generated cover letters
+- 🎯 Personalized interview preparation
+- 📚 Skill-gap analysis with learning resources
+- 📊 Placement dashboard for managing opportunities
+- 🤖 Google Gemini-powered career assistance
+- 🔗 MCP-based tool integration
 
-### 2. Set Up the Project
-Open a command prompt (cmd/PowerShell) and navigate to `D:\career-navigator`:
+---
+
+## Technology Stack
+
+### Frontend
+- Streamlit
+
+### Backend
+- Python
+
+### AI
+- Google Gemini
+
+### Database
+- SQLite
+
+### APIs
+
+- Adzuna API
+- Jooble API
+- RapidAPI (LinkedIn & Indeed endpoints)
+
+### Frameworks & Tools
+
+- Google Agent Development Kit (ADK)
+- Model Context Protocol (MCP)
+- pdfplumber
+- python-docx
+- pandas
+- requests
+
+---
+
+## Project Structure
+
+```
+career-navigator/
+
+├── agents/
+├── config/
+├── core/
+├── database/
+├── mcp_server/
+├── models/
+├── tools/
+├── ui/
+
+├── app.py
+├── setup_project.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation
+
+Clone the repository
 
 ```bash
-# Move to the project folder
-d:
-cd D:\career-navigator
+git clone https://github.com/<your-username>/Career-Navigator.git
+cd Career-Navigator
+```
 
-# Create a virtual environment
+Create a virtual environment
+
+```bash
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows (cmd):
+Activate the environment
+
+Windows
+
+```bash
 venv\Scripts\activate
-# On Windows (PowerShell):
-.\venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
+```
 
-# Install dependencies
+Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Initialize the Database
-Run the setup script to initialize the local SQLite database:
+Initialize the database
+
 ```bash
 python setup_project.py
 ```
 
-### 4. Run the Streamlit Dashboard
+Run the application
+
 ```bash
 streamlit run app.py
 ```
 
+## Configuration
+
+Create a `.env` file in the project root and add the required API credentials.
+Generate Gemini API key : https://aistudio.google.com/app/api-keys
+Generate Adzuna API key : https://developer.adzuna.com/
+Generate Jooble API key : https://jooble.org/api/about 
+Generate Rapid API key : https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch
+
+Example:
+
+```env
+GEMINI_API_KEY= 
+ADZUNA_APP_ID=
+ADZUNA_API_KEY=
+JOOBLE_API_KEY=
+RAPIDAPI_KEY=
+RAPIDAPI_HOST=
+```
 ---
 
-## 🔑 Configuration
-Once the dashboard opens, go to the **⚙️ Settings** tab and paste your **Google Gemini API Key** (get one free from [Google AI Studio](https://ai.google.dev/)). The key will be saved locally in your `.env` file.
+## Architecture
+<img width="1517" height="823" alt="image" src="https://github.com/user-attachments/assets/80d766a8-2205-421b-8fa9-d6684f9b4b31" />
+
+Career Navigator follows a modular architecture.
+
+                                Career Navigator
+
+                                       │
+                                       ▼
+                              User enters preferences
+                                       │
+          ┌────────────────────────────┴─────────────────────────────┐
+          │                                                          │
+          ▼                                                          ▼
+     Resume Upload                                           Job Filters
+          │                                                          │
+          └────────────────────────────┬─────────────────────────────┘
+                                       │
+                                       ▼
+                           Placement Coordinator Agent
+                              (Google ADK Orchestrator)
+                                       │
+             ┌─────────────────────────┼─────────────────────────┐
+             │                         │                         │
+             ▼                         ▼                         ▼
+      Job Discovery Agent      Resume Analysis Agent     Career Advisor Agent
+             │                         │                         │
+             ▼                         ▼                         ▼
+      ┌───────────────┐         Resume Parsing          Interview Preparation
+      │               │         ATS Analysis            Cover Letter
+      │               │         Skill Extraction        Learning Resources
+      ▼               ▼
+ Adzuna API      Jooble API
+      │               │
+      └───────────────┬──────────────────────┐
+                      │                      │
+                      ▼                      ▼
+          RapidAPI (LinkedIn & Indeed)   Duplicate Detection
+                      │                      │
+                      └──────────────┬───────┘
+                                     ▼
+                             SQLite Database
+                                     │
+                                     ▼
+                           Streamlit Dashboard
+                                     │
+                                     ▼
+                          AI Career Recommendations
+                             (Google Gemini API)
+
+The application separates deterministic tasks (job search, filtering, database management) from AI-powered reasoning (resume feedback, interview preparation, and career guidance) to reduce API usage and improve efficiency.
 
 ---
 
-## 🤖 System Architecture
+## Security
 
-- **Orchestrator Agent (`agents/orchestrator.py`)**: Central placement coordinator that routes requests.
-- **Job Search Agent (`agents/job_search_agent.py`)**: Monitore job boards (RemoteOK, Greenhouse, Lever, etc.) for bioinformatics roles.
-- **Resume Analyzer Agent (`agents/resume_analyzer_agent.py`)**: Extracts profiles, parses PDF/DOCX resumes, and calculates ATS matching scores.
-- **Career Advisor Agent (`agents/career_advisor_agent.py`)**: Drafts tailored cover letters, builds interview preparation packs, and links study resources for skill gaps.
-- **MCP Server (`mcp_server/job_search_server.py`)**: Standardized Model Context Protocol server exposing job tools.
+- API keys are stored using environment variables.
+- Sensitive configuration files are excluded from version control.
+- User data is stored locally using SQLite.
+- No API keys or passwords are included in this repository.
+
+---
+
+## Current Capabilities
+
+- Job discovery from multiple providers
+- Resume parsing
+- ATS score analysis
+- AI-assisted career guidance
+- Cover letter generation
+- Interview preparation
+- Skill-gap analysis
+- Local job management
+
+---
+
+## Future Improvements
+
+- Additional job providers
+- Application tracking
+- Email notifications
+- Calendar integration
+- Resume version management
+- Personalized recommendations
+
+---
+
+## Disclaimer
+
+This project was developed as an educational and portfolio project to demonstrate AI agent workflows, job discovery, resume analysis, and career assistance. Job availability depends on external providers and their APIs.red cover letters, builds interview preparation packs, and links study resources for skill gaps.
