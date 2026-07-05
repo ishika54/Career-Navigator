@@ -1,0 +1,39 @@
+# Python venv
+venv/
+.venv/
+ENV/
+env/
+*.pyc
+__pycache__/
+
+# Database
+database/*.db
+data/*.db
+data/career_navigator.db
+
+# User data
+data/resumes/
+
+# Environment keys
+.env
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# ADK session database
+*.db
+*.sqlite
+adk_career_navigator/.adk/
+
+# Streamlit cache
+.streamlit/
+
+# IDE
+.vscode/
+.idea/

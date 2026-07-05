@@ -1,0 +1,10 @@
+google-genai
+streamlit
+pdfplumber
+python-docx
+httpx
+python-dotenv
+pandas
+mcp
+pytest
+google-adk
