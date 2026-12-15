@@ -4,6 +4,8 @@ An AI-powered Placement Assistant designed to help students and early-career pro
 
 Career Navigator combines intelligent job discovery with AI-assisted career guidance to simplify the placement process while keeping user data local and secure.
 
+- This project was created as a submission for the Google AI Agents Intensive: Vibe Coding Capstone Project on Kaggle.
+https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/new-writeup-1783058573642
 ---
 
 ## Features
