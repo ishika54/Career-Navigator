@@ -1,7 +1,7 @@
 # Career Navigator
 
 An AI-powered Placement & Job Discovery Assistant that helps students discover relevant jobs, analyze resumes, prepare applications, and generate personalized interview resources using Google's Gemini API.
-This project was submitted to the Google competition on Kaggle, "AI Agents: Intensive Vibe Coding Capstone Project" https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/new-writeup-1783058573642
+
 ---
 
 ## Overview
