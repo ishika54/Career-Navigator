@@ -146,70 +146,44 @@ RAPIDAPI_HOST=
 
 ## Architecture
 
+
+## System Architecture
+
 ```mermaid
-flowchart TB
-    User([User]) --> Streamlit[Streamlit Application]
+flowchart TD
+    A([User]) --> B[Streamlit Web Application]
+    B --> C[Placement Coordinator<br/>Orchestrator]
 
-    subgraph ExperienceLayer[Application Experience]
-        Streamlit
-        Dashboard[Placement Dashboard]
-        Streamlit --> Dashboard
-    end
+    C --> D[Resume Analysis Agent]
+    C --> E[Job Discovery Agent]
+    C --> F[Career Advisor Agent]
 
-    subgraph AgentLayer[Agent and Routing Layer]
-        Streamlit --> Orchestrator[Placement Coordinator\nOrchestrator Agent]
-        Orchestrator --> JobAgent[Job Discovery Agent]
-        Orchestrator --> ResumeAgent[Resume Analysis Agent]
-        Orchestrator --> CareerAgent[Career Advisor Agent]
-    end
+    D --> G[Resume Processing]
+    G --> G1[PDF / DOCX Parsing]
+    G1 --> G2[ATS & Skill Analysis]
 
-    subgraph ProcessingLayer[Deterministic Processing]
-        JobAgent --> SearchEngine[Search Engine]
-        SearchEngine --> Filters[Filters and Relevance Scoring]
-        Filters --> Deduplication[Duplicate Detection]
+    E --> H[Job Search & Discovery]
+    H --> H1[External Job APIs]
+    H --> H2[Search Tools]
+    H1 --> I[Filtering & Relevance Scoring]
+    H2 --> I
+    I --> J[Duplicate Detection]
 
-        ResumeAgent --> ResumeTools[PDF and DOCX Parsing]
-        ResumeTools --> ATS[ATS and Skill Analysis]
-    end
+    F --> K[AI-powered Career Guidance]
 
-    subgraph ProviderLayer[Job Data Providers]
-        Adzuna[Adzuna API]
-        Jooble[Jooble API]
-        JSearch[RapidAPI JSearch\nLinkedIn and Indeed]
-    end
+    D --> L[AI & Tool Integration]
+    E --> L
+    F --> L
 
-    Adzuna --> SearchEngine
-    Jooble --> SearchEngine
-    JSearch --> SearchEngine
+    L --> M[Google Gemini / ADK]
+    L --> N[FastMCP Job Server]
 
-    subgraph DataLayer[Local Data and Storage]
-        Deduplication --> SQLite[(SQLite Database)]
-        ResumeTools --> SQLite
-        SQLite --> Dashboard
-    end
+    G2 --> O[(SQLite Database)]
+    J --> O
+    K --> O
 
-    subgraph AIResources[AI and Tool Integration]
-        Gemini[Google Gemini]
-        CareerAgent --> Gemini
-        ResumeAgent --> Gemini
-        JobAgent --> Gemini
-
-        MCP[FastMCP Job Server]
-        MCP --> SearchTools[Job Search Tools]
-        SearchTools --> SearchEngine
-        MCP --> DBTools[Database Tools]
-        DBTools --> SQLite
-
-        ADK[Google ADK Root Agent]
-        ADK --> ADKSubAgents[ADK Job, Resume, and Career Sub-Agents]
-        ADKSubAgents -. reuse implementation .-> JobAgent
-        ADKSubAgents -. reuse implementation .-> ResumeAgent
-        ADKSubAgents -. reuse implementation .-> CareerAgent
-    end
-
-    Gemini --> CareerAgent
-    Gemini --> ResumeAgent
-    Gemini --> JobAgent
+    O --> P[Placement Dashboard]
+    P --> B
 ```
 
 Career Navigator separates deterministic processing (job discovery, filtering, deduplication, database management, and resume parsing) from AI-powered reasoning (ATS feedback, interview preparation, cover-letter generation, and career guidance). This keeps routine work local and sends only relevant context to Gemini.
